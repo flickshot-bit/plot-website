@@ -1,0 +1,491 @@
+@import 'tailwindcss';
+
+/*
+  UPVAN PARK — design tokens
+  Forest & emerald carry the immersive sections, ivory & sand the editorial ones.
+  Gold is reserved for hairlines, icons and typographic accents.
+*/
+@theme {
+  --color-forest-950: #0d261b;
+  --color-forest-900: #173d2d; /* Deep Forest Green */
+  --color-forest-800: #1f4c38;
+  --color-forest-700: #285b43; /* Sacred Emerald */
+  --color-forest-500: #4b8a63;
+  --color-ivory: #f5f0e5; /* Warm Ivory */
+  --color-sand: #e8ddc9; /* Soft Sand */
+  --color-earth: #795b43; /* Earth Brown */
+  --color-gold: #c5a15b; /* Antique Gold */
+  --color-gold-soft: #dcc48e;
+  --color-charcoal: #252a25;
+
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', 'Times New Roman', serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-deva: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-locked { overflow: hidden; }
+
+::selection { background: var(--color-gold); color: var(--color-forest-950); }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.font-display { font-family: var(--font-serif); letter-spacing: -0.012em; font-variant-numeric: lining-nums; }
+.font-deva { font-family: var(--font-deva); }
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ---------- Texture: jaali lattice, used only as a faint overlay ---------- */
+.jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23C5A15B' stroke-width='.6'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M30 18V42M18 30H42'/%3E%3Cpath d='M0 0L12 12M60 0L48 12M0 60L12 48M60 60L48 48'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ---------- Scroll reveal (IntersectionObserver) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 1s var(--ease-premium), transform 1s var(--ease-premium);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-visible='true'] { opacity: 1; transform: none; will-change: auto; }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.2s var(--ease-premium), transform 1.8s var(--ease-premium);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-scale[data-visible='true'] { opacity: 1; transform: none; }
+
+/* Image curtain — a soft mask opening upward */
+.reveal-clip > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--ease-premium);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-clip[data-visible='true'] > * { clip-path: inset(0 0 0 0); }
+
+/* Masked line reveal for headings */
+.line-mask { display: block; overflow: hidden; padding: 0.06em 0 0.14em; margin-bottom: -0.14em; }
+.line-mask > span {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1.2s var(--ease-premium);
+  transition-delay: var(--delay, 0ms);
+}
+[data-visible='true'] .line-mask > span,
+.line-mask[data-visible='true'] > span { transform: none; }
+
+/* Gold hairline that draws itself */
+.rule-draw {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-premium);
+  transition-delay: var(--delay, 0ms);
+}
+[data-visible='true'] .rule-draw,
+.rule-draw[data-visible='true'] { transform: scaleX(1); }
+
+/* ---------- Keyframes ---------- */
+@keyframes drift { 0%, 100% { transform: translate3d(-2%, 0, 0); } 50% { transform: translate3d(3%, 0, 0); } }
+@keyframes sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ken-burns { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+@keyframes scroll-cue { 0% { transform: translate3d(0, -100%, 0); } 60%, 100% { transform: translate3d(0, 100%, 0); } }
+@keyframes fly { from { transform: translate3d(-120px, 0, 0); } to { transform: translate3d(1800px, -90px, 0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes sun-rise { from { transform: translate3d(0, 150px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes glow-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes gold-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ripple { 0% { transform: scale(0.4); opacity: 0.6; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes bokeh { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; } 50% { transform: translate3d(14px, -22px, 0); opacity: 0.5; } }
+
+.drift { animation: drift 24s ease-in-out infinite; }
+.drift-slow { animation: drift 38s ease-in-out infinite; }
+.sway { transform-box: fill-box; transform-origin: 50% 0%; animation: sway 9s ease-in-out infinite; }
+.spin-slow { animation: spin 180s linear infinite; }
+.bird { animation: fly 46s linear infinite; }
+.pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.8s ease-out infinite; }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 5s ease-out infinite; }
+.bokeh { animation: bokeh 9s ease-in-out infinite; }
+.svg-spin { transform-box: view-box; animation: spin 240s linear infinite; }
+.svg-spin-rev { animation-direction: reverse; }
+
+/* Gold logo reveal: a clip wipe with a light sweep across the letters */
+.gold-reveal {
+  background: linear-gradient(100deg, #8d6f33 0%, #8d6f33 30%, #f4e3b0 46%, #c5a15b 54%, #8d6f33 70%, #c5a15b 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons */
+.btn-arrow { transition: transform 0.5s var(--ease-premium); }
+.btn:hover .btn-arrow { transform: translate3d(4px, -2px, 0); }
+.btn:active { transform: scale(0.97); }
+
+/* Nav underline */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -5px;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-premium);
+}
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* Hero entrance — starts only once body has .is-ready (the intro's wipe). No GSAP. */
+.hero-enter { opacity: 0; }
+.is-ready .hero-enter { animation: fade-up 1.3s var(--ease-premium) forwards; animation-delay: var(--delay, 0ms); }
+.hero-word { transform: translate3d(0, 118%, 0) rotate(4deg); transform-origin: 0 100%; }
+.is-ready .hero-word { animation: word-rise 1.5s var(--ease-premium) forwards; animation-delay: calc(120ms + var(--w, 0) * 110ms); }
+@keyframes word-rise { to { transform: none; } }
+.hero-bg { transform: scale(1.14); }
+.is-ready .hero-bg { animation: ken-burns 3.6s var(--ease-premium) forwards; }
+
+/* Peacock hero: a teal-to-blue sky with a warm gold light behind the arch and an emerald glow rising from the pond. */
+.hero-peacock {
+  background:
+    radial-gradient(55% 65% at 76% 44%, rgba(232, 190, 100, 0.3), transparent 70%),
+    radial-gradient(70% 70% at 8% 100%, rgba(18, 160, 130, 0.38), transparent 70%),
+    linear-gradient(155deg, #04201f 0%, #0a3f42 48%, #0b3550 100%);
+}
+.arch-glow { background: radial-gradient(closest-side, rgba(240, 200, 110, 0.5), rgba(240, 200, 110, 0) 72%); animation: sun-breathe 6s ease-in-out infinite alternate; }
+@keyframes sun-breathe { from { opacity: 0.55; } to { opacity: 1; } }
+.arch-img { object-position: 50% 45%; animation: arch-pan 22s ease-in-out infinite alternate; }
+@keyframes arch-pan { from { transform: scale(1.04); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
+.hero-feather { transform: rotate(var(--r, 0deg)); animation: feather-drift 11s ease-in-out infinite alternate; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); }
+@keyframes feather-drift {
+  from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  to { transform: translate3d(8px, -16px, 0) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+.map-ping { animation: pulse-ring 2.8s ease-out infinite; }
+.pad-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: spin 42s linear infinite; }
+.rangoli { transform-box: fill-box; transform-origin: 50% 50%; }
+.rangoli-a { animation: spin 70s linear infinite; }
+.rangoli-b { animation: spin 46s linear infinite reverse; }
+.petal { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(calc(var(--a, 0) * -0.88deg)) scale(0.45); }
+.is-ready .petal { animation: petal-open 2.6s cubic-bezier(0.2, 0.85, 0.25, 1) forwards; animation-delay: calc(var(--bd, 0s) + var(--pd, 0s)); }
+@keyframes petal-open { to { transform: none; } }
+.bloom-seed { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); }
+.is-ready .bloom-seed { animation: seed-pop 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) forwards; animation-delay: calc(var(--bd, 0s) + 1.7s); }
+@keyframes seed-pop { to { transform: none; } }
+.hero-lotus { transform-box: fill-box; transform-origin: 50% 100%; animation: lotus-bob 7s ease-in-out infinite alternate; }
+@keyframes lotus-bob { from { transform: translate3d(0, 0, 0) rotate(-1.2deg); } to { transform: translate3d(0, -5px, 0) rotate(1.2deg); } }
+
+/* Hero depth rig: layers sit at different Z under one perspective; pointer + scroll vars come from useParallax. */
+.hero-persp { perspective: 1200px; perspective-origin: 50% 60%; }
+.hero-cam {
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx, 0) * 1.3deg)) rotateX(calc(var(--my, 0) * -0.8deg));
+  will-change: transform;
+}
+.hl {
+  transform: translate3d(calc(var(--mx, 0) * var(--kx, 0vw)), calc(var(--my, 0) * var(--ky, 0vh) + var(--sy, 0) * var(--kd, 0) * 1px), var(--z, 0px)) scale(var(--s, 1));
+  will-change: transform;
+}
+.hero-fore { filter: blur(1.6px); }
+.hero-copy {
+  transform: translate3d(calc(var(--mx, 0) * -0.35vw), calc(var(--hs, 0) * -90px), 0);
+  opacity: clamp(0, calc(1 - var(--hs, 0) * 2.4), 1);
+}
+
+/* Floating leaves */
+.leaf { animation: leaf-fall 22s linear infinite; opacity: 0; will-change: transform, opacity; }
+@keyframes leaf-fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg) rotateY(0deg); opacity: 0; }
+  8% { opacity: 0.8; }
+  50% { transform: translate3d(calc(var(--drift) * 0.5), 55vh, 0) rotate(160deg) rotateY(180deg); }
+  92% { opacity: 0.7; }
+  100% { transform: translate3d(var(--drift), 112vh, 0) rotate(330deg) rotateY(360deg); opacity: 0; }
+}
+
+.nav-item { opacity: 0; }
+.is-ready .nav-item { animation: fade-up 0.9s var(--ease-premium) forwards; animation-delay: var(--delay, 0ms); }
+
+/* ---------- Peacock intro ---------- */
+.intro { background: #030b07; }
+.intro-glow {
+  background:
+    radial-gradient(65% 60% at 50% 78%, rgba(30, 185, 135, 0.55), transparent 72%),
+    radial-gradient(38% 34% at 50% 80%, rgba(240, 200, 100, 0.34), transparent 70%);
+  opacity: 0;
+  animation: intro-fade-in 2s ease-out 0s forwards;
+}
+.intro-dust { opacity: 0; animation: intro-fade-in 1.6s ease-out 0.2s forwards; }
+/* Flashback: two paintings alternate quickly behind the first feather and dissolve together as the tail unfolds.
+   Fade-in on the wrapper, slow fade-out on .intro-art-slides, so the two never fight over opacity. */
+.intro-art { opacity: 0; animation: intro-art-in 0.5s ease-out 0s forwards; pointer-events: none; }
+@keyframes intro-art-in { to { opacity: 0.35; } }
+.intro-art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(110% 90% at 50% 50%, transparent 55%, rgba(3, 11, 7, 0.55)); }
+.intro-art-slides { animation: intro-art-out calc(var(--t-hold) * 1s - 0.5s) cubic-bezier(0.3, 0, 0.7, 1) 0.5s forwards; }
+@keyframes intro-art-out { to { opacity: 0; } }
+.intro-slide {
+  opacity: 0;
+  filter: saturate(0.95) brightness(0.85);
+  animation: intro-slide calc(var(--slide) * var(--slides)) linear infinite;
+}
+/* One slot of the loop (two slides alternate): a quick crossfade in, hold, crossfade out, with a small settling zoom for a flashback feel. */
+@keyframes intro-slide {
+  0% { opacity: 0; transform: scale(1.12); }
+  14% { opacity: 1; }
+  50% { opacity: 1; }
+  64% { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+.intro-vignette { background: radial-gradient(120% 90% at 50% 70%, transparent 45%, rgba(2, 8, 5, 0.5)); pointer-events: none; }
+@keyframes intro-fade-in { to { opacity: 1; } }
+
+.intro-stage { perspective: 1300px; perspective-origin: 50% 70%; }
+.intro-cam {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 62%;
+  animation: cam-breathe calc(var(--t-push) * 1s) ease-in-out both, cam-push calc(var(--d-push) * 1s) cubic-bezier(0.5, 0, 0.2, 1) calc(var(--t-push) * 1s) both;
+}
+@keyframes cam-breathe {
+  from { transform: rotateY(-5deg) rotateX(4deg) translateZ(0); }
+  to { transform: rotateY(3deg) rotateX(1deg) translateZ(40px); }
+}
+@keyframes cam-push {
+  from { transform: rotateY(3deg) rotateX(1deg) translateZ(40px) scale(1); }
+  to { transform: rotateY(0deg) rotateX(0deg) translateZ(40px) scale(2.9); }
+}
+
+/* Fan geometry: --fh is one feather's height; capped so the tail never feels oversized. */
+.intro-tail {
+  --fh: min(60svh, 112vw);
+  position: absolute; left: 50%; bottom: -3svh;
+  width: 0; height: var(--fh);
+  transform-style: preserve-3d;
+}
+.intro-bloom {
+  position: absolute; left: 0; bottom: 0; width: calc(var(--fh) * 1.8); height: calc(var(--fh) * 1.2);
+  transform: translate(-50%, 30%);
+  background: radial-gradient(closest-side, rgba(60, 215, 160, 0.5), rgba(240, 200, 100, 0.2) 55%, transparent);
+  opacity: 0;
+  animation: intro-fade-in 3s ease-out calc(var(--t-unfold) * 1s) forwards, bloom-pulse 4.5s ease-in-out calc(var(--t-unfold) * 1s + 3s) infinite alternate;
+}
+.ft {
+  position: absolute; left: calc(var(--fh) / -6); bottom: 0;
+  width: calc(var(--fh) / 3); height: var(--fh);
+  transform-origin: 50% 96%;
+  transform: rotate(var(--a)) translateZ(var(--z)) scale(var(--s));
+  opacity: 0;
+  filter: brightness(calc(var(--b) * 1.28)) saturate(1.12) hue-rotate(var(--h)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+  animation: ft-unfold calc(var(--d-unfold) * 1s) cubic-bezier(0.25, 0.8, 0.3, 1) var(--d) both;
+  will-change: transform, opacity;
+}
+/* While the finished tail is on show it keeps moving: a slow bob, and a band of light sliding across it. */
+.intro-tail { animation: tail-bob 5s ease-in-out calc(var(--t-unfold) * 1s) infinite alternate; }
+@keyframes tail-bob { from { transform: translate3d(0, 0, 0) rotateY(-2.5deg); } to { transform: translate3d(0, -9px, 0) rotateY(2.5deg); } }
+@keyframes bloom-pulse { from { opacity: 1; } to { opacity: 0.55; } }
+.intro-sheen {
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 244, 195, 0.95) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  opacity: 0;
+  animation: sheen-sweep calc((var(--t-push) - var(--t-hold)) * 1s) ease-in-out calc(var(--t-hold) * 1s) both;
+}
+@keyframes sheen-sweep { 0% { opacity: 0; background-position: 130% 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; background-position: -30% 0; } }
+
+@keyframes ft-unfold {
+  from { opacity: 0; transform: rotate(0deg) translateZ(-60px) scale(calc(var(--s) * 0.3)); }
+  35% { opacity: 1; }
+  to { opacity: 1; transform: rotate(var(--a)) translateZ(var(--z)) scale(var(--s)); }
+}
+.ft-sway {
+  width: 100%; height: 100%;
+  transform-origin: 50% 96%;
+  animation: ft-sway var(--sw, 6s) ease-in-out var(--sd, 0s) infinite alternate;
+}
+@keyframes ft-sway {
+  from { transform: rotate(-1.3deg) rotateY(-7deg); }
+  to { transform: rotate(1.3deg) rotateY(7deg); }
+}
+/* The first feather: drifts in from depth with a slow tumble, then becomes the centre of the fan. */
+.ft-hero { animation: ft-float calc(var(--d-float) * 1s) cubic-bezier(0.4, 0.05, 0.2, 1) calc(var(--t-float) * 1s) both; z-index: 2; }
+.ft-hero .ft-sway { animation: ft-sway 6s ease-in-out calc(var(--t-unfold) * 1s) infinite alternate, ft-shimmer calc(var(--d-float) * 1s) ease-in-out calc(var(--t-float) * 1s) both; }
+@keyframes ft-float {
+  0% { opacity: 0; transform: translate3d(34vw, -62svh, -520px) rotate(54deg) rotateY(72deg) scale(0.6); }
+  14% { opacity: 1; }
+  38% { transform: translate3d(15vw, -30svh, -230px) rotate(26deg) rotateY(-38deg) scale(0.85); }
+  68% { transform: translate3d(-7vw, -12svh, -70px) rotate(-12deg) rotateY(28deg) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg) scale(1); }
+}
+@keyframes ft-shimmer { 0% { filter: hue-rotate(-40deg) saturate(1.3); } 55% { filter: hue-rotate(26deg) saturate(1.5); } 100% { filter: hue-rotate(0deg) saturate(1); } }
+
+.intro-mark, .intro-word, .intro-tag { opacity: 0; }
+/* Brand lock-up: brighter gold, a dark halo behind it, and a shadow so it reads over any feather. */
+.intro-brand::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: min(120vw, 60rem); height: 150%;
+  transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(2, 8, 5, 0.88), rgba(2, 8, 5, 0.55) 55%, transparent);
+}
+.intro-word.gold-reveal {
+  background-image: linear-gradient(100deg, #d6ae5e 0%, #e7c57a 30%, #fff3c9 46%, #f0cf86 54%, #d6ae5e 70%, #f0cf86 100%);
+}
+.intro-tag { color: #f5f0e5; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95); }
+.intro-mark { animation: fade-up 1s var(--ease-premium) calc(var(--t-mark) * 1s) both; }
+.intro-word { animation: wipe 1.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--t-word) * 1s) both, gold-sweep 2s ease-out calc(var(--t-word) * 1s) both, intro-show 0.01s calc(var(--t-word) * 1s) both; }
+.intro-tag { animation: fade-up 1s var(--ease-premium) calc(var(--t-tag) * 1s) both; }
+@keyframes intro-show { to { opacity: 1; } }
+
+/* The wipe: the intro is masked by a fan of feather shapes that grows from the base and sweeps off-screen. */
+.intro.is-wiping {
+  --fan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23000'%3E%3Ccircle cx='100' cy='100' r='26'/%3E%3Cg transform='translate(100 100)'%3E%3Cellipse cy='-40' rx='9' ry='42'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-12)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(12)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-24)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(24)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-36)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(36)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-48)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(48)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-60)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(60)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(-72)'/%3E%3Cellipse cy='-40' rx='9' ry='42' transform='rotate(72)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(#000, #000), var(--fan);
+  mask-image: linear-gradient(#000, #000), var(--fan);
+  -webkit-mask-position: 0 0, 50% 100%;
+  mask-position: 0 0, 50% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: intro-wipe calc(var(--d-wipe) * 1s) cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@keyframes intro-wipe {
+  from { -webkit-mask-size: 100% 100%, 24vmax 12vmax; mask-size: 100% 100%, 24vmax 12vmax; }
+  to { -webkit-mask-size: 100% 100%, 600vmax 300vmax; mask-size: 100% 100%, 600vmax 300vmax; }
+}
+.intro.is-wiping .intro-brand { animation: intro-brand-out 0.9s ease-in forwards; }
+@keyframes intro-brand-out { to { opacity: 0; transform: translate3d(0, -20px, 0); } }
+.intro.is-skip { animation: intro-skip 0.7s ease-in-out forwards; pointer-events: none; }
+@keyframes intro-skip { to { opacity: 0; } }
+@keyframes ft-calm { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Project showcase ---------- */
+.proj-frame { transition: transform 0.9s var(--ease-premium), border-radius 1s var(--ease-premium); }
+.proj-art { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -14px), 0) scale(var(--zoom, 1)); transition: transform 1.2s var(--ease-premium); }
+.proj-tilt.is-active .proj-art { transition: transform 0.2s linear; }
+.proj:hover .proj-art, .proj:focus-within .proj-art { --zoom: 1.07; }
+.proj-tilt {
+  --px: 0; --py: 0; --rx: 0deg; --ry: 0deg; --lift: 0px; --zoom: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--lift));
+  transition: transform 0.9s var(--ease-premium);
+  touch-action: pan-y;
+  will-change: transform;
+}
+.proj-tilt.is-active { --lift: 26px; --zoom: 1.07; transition: transform 0.12s linear; }
+.proj-ring { transform: translate3d(20px, 20px, -26px); transition: transform 0.9s var(--ease-premium), opacity 0.9s; }
+.proj-tilt.is-active .proj-ring { transform: translate3d(calc(var(--px) * -12px + 26px), calc(var(--py) * -12px + 26px), -52px); }
+.proj-chip {
+  position: absolute; left: 6%; bottom: 7%;
+  transform: translateZ(0);
+  transition: transform 0.9s var(--ease-premium);
+  pointer-events: none;
+}
+.proj-tilt.is-active .proj-chip { transform: translate3d(calc(var(--px) * 8px), calc(var(--py) * 8px), 64px); }
+@media (hover: none) {
+  .proj-tilt:not(.is-active) { animation: tilt-idle 9s ease-in-out infinite alternate; }
+}
+@keyframes tilt-idle {
+  from { transform: perspective(1100px) rotateX(1.2deg) rotateY(-2.4deg); }
+  to { transform: perspective(1100px) rotateX(-1.2deg) rotateY(2.4deg); }
+}
+.proj-rule { transition: width 0.9s var(--ease-premium); }
+.proj:hover .proj-rule, .proj:focus-within .proj-rule { width: 100%; }
+.proj-num { transition: color 0.8s, transform 1s var(--ease-premium); -webkit-text-stroke: 1px rgba(197, 161, 91, 0.55); color: transparent; }
+.proj:hover .proj-num { color: rgba(197, 161, 91, 0.12); transform: translate3d(0, -6px, 0); }
+
+/* ---------- Pinned heritage film ---------- */
+.heritage-stage.is-pinned { height: 100svh; overflow: hidden; }
+.heritage-stage.is-pinned > article { position: absolute !important; inset: 0; }
+.chap-ui { display: none; }
+.is-pinned .chap-ui { display: flex; }
+.chap-dot { opacity: 0.4; transition: opacity 0.6s, color 0.6s; }
+.chap-dot[data-active='true'] { opacity: 1; color: var(--color-gold); }
+
+/* ---------- Horizontal project gallery ---------- */
+.hscroll-ui { display: none; }
+.hscroll.is-horizontal { height: 100svh; overflow: hidden; position: relative; }
+.hscroll.is-horizontal .hscroll-ui { display: flex; }
+.hscroll.is-horizontal .hscroll-track { display: flex; height: 100%; width: max-content; will-change: transform; }
+.hscroll.is-horizontal .hscroll-panel { flex: none; width: 100vw; height: 100%; display: flex; align-items: center; }
+.hscroll.is-horizontal .hscroll-panel > div { padding-top: 5.5rem; padding-bottom: 3.5rem; }
+.hscroll.is-horizontal .proj-wrap { width: min(100%, calc(66svh * var(--ar, 1))); }
+.hscroll.is-horizontal .hscroll-panel > article { width: 100%; }
+.hscroll.is-horizontal .hscroll-panel.is-feature > article { height: 100%; min-height: 0; }
+
+/* ---------- Map ---------- */
+.route { stroke-dasharray: 1; } /* GSAP scrubs stroke-dashoffset 1 -> 0 while motion is allowed */
+.route-flow { stroke-dasharray: 3 9; animation: flow 3s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* Everything snaps — except the peacock intro, which gets its own calm version below. */
+  *:not(.intro):not(.intro *),
+  *:not(.intro):not(.intro *)::before,
+  *:not(.intro):not(.intro *)::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal, .reveal-scale, .reveal-clip > *, .hero-enter, .nav-item, .hero-bg, .hero-word, .petal, .bloom-seed { opacity: 1; transform: none; clip-path: none; }
+
+  /* Calm intro: the SAME timeline and length (it is driven by the T table), but opacity fades only —
+     no floating, swaying, camera push or growing mask. The tail still holds on screen before the site opens. */
+  .intro-cam, .intro-tail, .ft-sway, .intro-sheen, .intro-bloom { animation: none; }
+  .intro-bloom { opacity: 1; }
+  .ft { animation: ft-calm 2.4s ease-out var(--d) both; }
+  .ft-hero { animation: ft-calm 3s ease-out calc(var(--t-float) * 1s) both; }
+  .intro.is-wiping {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: intro-skip calc(var(--d-wipe) * 1s) ease-in-out forwards;
+  }
+  .leaves { display: none; }
+  .hero-cam, .hl, .proj-tilt { transform: none !important; }
+  .line-mask > span { transform: none; }
+  .rule-draw { transform: none; }
+    .bird { display: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
