@@ -1,6 +1,6 @@
 export const company = {
   brand: 'Upvan Park',
-  name: 'Arunodaya Homes',
+  name: 'ARUNODAY HOMES',
   motto: 'Where Nature Meets Divinity',
   phone: '+91-8076026564',
   phoneHref: 'tel:+918076026564',

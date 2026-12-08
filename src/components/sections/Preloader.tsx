@@ -165,7 +165,7 @@ export function Preloader({ onReveal }: PreloaderProps) {
       <div className="intro-sheen absolute inset-0" aria-hidden="true" />
       <div className="intro-vignette absolute inset-0" aria-hidden="true" />
 
-      <div className="intro-brand absolute inset-x-0 top-[7%] flex flex-col items-center px-6 text-center md:top-[8%]">
+      <div className="intro-brand absolute inset-x-0 top-[5%] flex flex-col items-center px-6 text-center md:top-[6%]">
         <img src="/images/upvan-park-luxury-lotus-logo.png" alt="Upvan Park — A Green Valley" className="w-[min(62vw,28rem)] object-contain" fetchPriority="high" />
       </div>
 

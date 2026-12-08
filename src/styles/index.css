@@ -190,8 +190,7 @@ body.is-locked { overflow: hidden; }
 }
 .arch-glow { background: radial-gradient(closest-side, rgba(240, 200, 110, 0.5), rgba(240, 200, 110, 0) 72%); animation: sun-breathe 6s ease-in-out infinite alternate; }
 @keyframes sun-breathe { from { opacity: 0.55; } to { opacity: 1; } }
-.arch-img { object-position: 50% 45%; animation: arch-pan 22s ease-in-out infinite alternate; }
-@keyframes arch-pan { from { transform: scale(1.04); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
+.arch-img { object-position: center; }
 .hero-feather { transform: rotate(var(--r, 0deg)); animation: feather-drift 11s ease-in-out infinite alternate; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)); }
 @keyframes feather-drift {
   from { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
