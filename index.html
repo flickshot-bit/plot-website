@@ -2,17 +2,286 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Upvan Park by ARUNODAY HOMES — premium residential plots in Patna, Hajipur and Mathura. Where nature meets divinity." />
-    <meta name="theme-color" content="#173d2d" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Discover Upvan Park by Arunodaya Homes: residential plots in Patna, Hajipur and Mathura, designed around nature and a calmer way of living." />
+    <meta name="theme-color" content="#07382c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
-    <title>Upvan Park — Premium Residential Plots | ARUNODAY HOMES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Lora:ital,wght@1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Upvan Park, Residential Plots | Arunodaya Homes</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="hdr">
+      <nav class="navigation container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Upvan Park home">
+          <img class="brand-mark" src="/images/upvan-mark.svg" alt="" />
+          <img class="brand-wordmark" src="/images/upvan-wordmark.svg" alt="" />
+        </a>
+        <div class="desktop-nav">
+          <a href="#projects">Projects</a>
+          <a href="#philosophy">Our story</a>
+          <a href="#locations">Locations</a>
+          <a href="#visit">Contact</a>
+        </div>
+        <div class="header-actions">
+          <a class="header-phone" href="tel:+918076026564">+91 80760 26564</a>
+          <a class="button button-light button-small" href="#visit">Plan a visit <span aria-hidden="true">↗</span></a>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-panel" id="primary-menu">
+          <p class="eyebrow">Take root among the trees</p>
+          <ul class="nav-links">
+            <li><a href="#projects">Projects <span>01</span></a></li>
+            <li><a href="#philosophy">Our story <span>02</span></a></li>
+            <li><a href="#locations">Locations <span>03</span></a></li>
+            <li><a href="#visit">Contact <span>04</span></a></li>
+          </ul>
+          <a class="button button-light" href="#visit">Book a site visit <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <img class="hero-image" src="/images/reference-hero.jpg" alt="" fetchpriority="high" />
+        <div class="hero-shade"></div>
+        <div class="hero-content container">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Residential plots <i>·</i> Patna <i>·</i> Hajipur <i>·</i> Vrindavan</p>
+            <h1>Take root<em>among the trees.</em></h1>
+            <p class="hero-intro">Upvan Park is a family of plotted townships by Arunodaya Homes, open land held by greenery and wide internal roads, where you choose your plot and build the home you have always pictured.</p>
+            <div class="hero-actions">
+              <a class="button button-light" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+              <a class="button button-outline" href="#visit">Book a free site visit <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-stats" aria-label="Upvan Park at a glance">
+              <div><strong>05</strong><span>Projects (Rungs)</span></div>
+              <div><strong>03</strong><span>Cities</span></div>
+              <div><strong>598+</strong><span>Sq ft plot sizes</span></div>
+              <div><strong>0%</strong><span>Interest instalments</span></div>
+            </div>
+          </div>
+
+          <form class="enquiry-form reveal" id="enquiry-form">
+            <p class="eyebrow">Your next step</p>
+            <h2>Get plot<br /><em>prices.</em></h2>
+            <p class="form-intro">Leave your details and our team will share current prices and layouts for the project you like.</p>
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" minlength="2" required placeholder="Full name" />
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+91[\s-]?)?[6-9][0-9\s-]{9,13}" required placeholder="10-digit mobile number" />
+            <label for="project">Interested project</label>
+            <select id="project" name="project" required>
+              <option value="Any project" selected>Any project</option>
+              <option value="Rung 1, Dariyapur, Patna">Rung 1, Dariyapur, Patna</option>
+              <option value="Rung 2, Dariyapur, Patna">Rung 2, Dariyapur, Patna</option>
+              <option value="Rung 3, Chaksurat, Patna">Rung 3, Chaksurat, Patna</option>
+              <option value="Rung 4, Sarai, Hajipur">Rung 4, Sarai, Hajipur</option>
+              <option value="Rung 5, Vrindavan, Mathura">Rung 5, Vrindavan, Mathura</option>
+            </select>
+            <button class="button button-light form-submit" type="submit">Request a call back <span aria-hidden="true">↗</span></button>
+            <p class="form-note" data-form-status role="status" aria-live="polite">By submitting, you agree to be contacted by Arunodaya Homes.</p>
+          </form>
+        </div>
+        <a class="scroll-cue" href="#benefits"><span></span>Scroll to discover</a>
+      </section>
+
+      <section class="benefits" id="benefits" aria-label="Our values">
+        <div class="container benefits-row">
+          <article><span class="benefit-icon" aria-hidden="true">↗</span><p>Interest-free instalments</p></article>
+          <article><span class="benefit-icon" aria-hidden="true">⌖</span><p>Free site-visit transport</p></article>
+          <article><span class="benefit-icon" aria-hidden="true">◌</span><p>Pay in cash or easy instalments</p></article>
+          <article><span class="benefit-icon" aria-hidden="true">⌂</span><p>Build your own custom home</p></article>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow">Explore our projects</p><h2>Choose your plot.<br /><em>Build a custom home.</em></h2></div>
+            <p>Each Rung of Upvan Park is its own landscape in its own place, united by the belief that a home belongs close to nature.</p>
+          </div>
+          <div class="project-filters" role="group" aria-label="Filter projects by city">
+            <button type="button" class="filter-button is-active" data-filter="all" aria-pressed="true">All <span>05</span></button>
+            <button type="button" class="filter-button" data-filter="patna" aria-pressed="false">Patna <span>03</span></button>
+            <button type="button" class="filter-button" data-filter="hajipur" aria-pressed="false">Hajipur <span>01</span></button>
+            <button type="button" class="filter-button" data-filter="vrindavan" aria-pressed="false">Vrindavan <span>01</span></button>
+          </div>
+          <div class="project-grid">
+            <article class="project-card reveal" data-city="patna">
+              <a class="project-image" href="#enquiry-form" data-project="rung-1" aria-label="Enquire about Rung 1"><img src="/images/rung-1.jpg" alt="Landscaped view of Upvan Park Rung 1" loading="lazy" /><span class="project-city">Patna</span><span class="project-number">01</span></a>
+              <div class="project-info"><p class="eyebrow">Dariyapur · Patna</p><h3>Upvan Park <span>· Rung 1</span></h3><p>Where the grove begins.</p><div class="project-bottom"><span>Residential plots</span><strong>From ₹1,499/-</strong></div><div class="project-links"><a class="inline-link" href="#enquiry-form" data-project="rung-1">Enquire <span aria-hidden="true">↗</span></a><a class="inline-link map-link" href="/maps/rung-1.pdf" target="_blank" rel="noopener" aria-label="View Rung 1 map (PDF)">View map <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card reveal" data-city="patna">
+              <a class="project-image" href="#enquiry-form" data-project="rung-2" aria-label="Enquire about Rung 2"><img src="/images/rung-2.jpg" alt="Landscape view of Upvan Park Rung 2" loading="lazy" /><span class="project-city">Patna</span><span class="project-number">02</span></a>
+              <div class="project-info"><p class="eyebrow">Dariyapur · Patna</p><h3>Upvan Park <span>· Rung 2</span></h3><p>Still water, open sky.</p><div class="project-bottom"><span>Residential plots</span><strong>From ₹1,399/-</strong></div><div class="project-links"><a class="inline-link" href="#enquiry-form" data-project="rung-2">Enquire <span aria-hidden="true">↗</span></a><a class="inline-link map-link" href="/maps/rung-2.pdf" target="_blank" rel="noopener" aria-label="View Rung 2 map (PDF)">View map <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card reveal" data-city="patna">
+              <a class="project-image" href="#enquiry-form" data-project="rung-3" aria-label="Enquire about Rung 3"><img src="/images/rung-3.jpg" alt="Green surroundings of Upvan Park Rung 3" loading="lazy" /><span class="project-city">Patna</span><span class="project-number">03</span></a>
+              <div class="project-info"><p class="eyebrow">Chaksurat · Patna</p><h3>Upvan Park <span>· Rung 3</span></h3><p>Land to put down roots.</p><div class="project-bottom"><span>Residential plots</span><strong>From ₹1,799/-</strong></div><div class="project-links"><a class="inline-link" href="#enquiry-form" data-project="rung-3">Enquire <span aria-hidden="true">↗</span></a><a class="inline-link map-link" href="/maps/rung-3.pdf" target="_blank" rel="noopener" aria-label="View Rung 3 map (PDF)">View map <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card reveal" data-city="hajipur">
+              <a class="project-image" href="#enquiry-form" data-project="rung-4" aria-label="Enquire about Rung 4"><img src="/images/rung-4.jpg" alt="Open landscape at Upvan Park Rung 4" loading="lazy" /><span class="project-city">Hajipur</span><span class="project-number">04</span></a>
+              <div class="project-info"><p class="eyebrow">Sarai · Hajipur</p><h3>Upvan Park <span>· Rung 4</span></h3><p>Beyond the Ganga.</p><div class="project-bottom"><span>Residential plots</span><strong>From ₹2,099/-</strong></div><div class="project-links"><a class="inline-link" href="#enquiry-form" data-project="rung-4">Enquire <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card project-featured reveal" data-city="vrindavan">
+              <a class="project-image" href="#enquiry-form" data-project="rung-5" aria-label="Enquire about Rung 5"><img src="/images/rung-5.jpg" alt="View of Upvan Park Rung 5 in Vrindavan" loading="lazy" /><span class="project-city">Vrindavan</span><span class="project-number">05</span></a>
+              <div class="project-info"><p class="eyebrow">Vrindavan · Mathura</p><h3>Upvan Park <span>· Rung 5</span></h3><p>Open plots in the land of Vrindavan.</p><div class="project-bottom"><span>Premium residential plots</span><strong>₹25,000/- per Gaj</strong></div><div class="project-links"><a class="inline-link" href="#enquiry-form" data-project="rung-5">Enquire <span aria-hidden="true">↗</span></a><a class="inline-link map-link" href="/maps/rung-5.pdf" target="_blank" rel="noopener" aria-label="View Rung 5 map (PDF)">View map <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+          </div>
+          <p class="price-note">Prices and availability may change. Please confirm current rates and plot availability with our team.</p>
+        </div>
+      </section>
+
+      <section class="section philosophy" id="philosophy">
+        <div class="container philosophy-layout">
+          <div class="philosophy-image reveal">
+            <img src="/images/reference-about.jpg" alt="A tree-lined residential lane at Upvan Park" loading="lazy" />
+            <span class="image-caption"><strong lang="hi">उपवन</strong> <i>.</i> A grove for stillness</span>
+          </div>
+          <div class="philosophy-copy reveal">
+            <p class="eyebrow">The idea behind Upvan</p>
+            <h2>Make room<br /><em>for a garden of your own.</em></h2>
+            <p>In the old language of India, an upvan is a grove, a place to walk slowly and sit beneath old trees. Upvan Park takes that idea as its compass. A plot here is more than a boundary and a number; it is where your family's days will unfold, held by greenery, open sky and room to grow.</p>
+            <a class="text-link" href="#locations">Find your community <span aria-hidden="true">↘</span></a>
+            <div class="values-list">
+              <article><span>01</span><div><h3>Nature</h3><p>Greenery is the heart of every layout, never an afterthought.</p></div></article>
+              <article><span>02</span><div><h3>Growth</h3><p>Land that grows with your family and in value over time.</p></div></article>
+              <article><span>03</span><div><h3>Plotted land</h3><p>Clearly marked plots and wide roads, ready for your home.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plot-band" aria-labelledby="plot-band-title">
+        <div class="container plot-band-layout">
+          <div class="plot-band-copy reveal">
+            <p class="eyebrow">Plots for every family</p>
+            <h2 id="plot-band-title">A floor plan<br /><em>that fits your family.</em></h2>
+            <p>From compact plots for a first home to generous corners for a joint family, Upvan Park lets you buy the land first and build at your own pace, with your own architect.</p>
+            <div class="plot-stats">
+              <div><strong>598–3,600</strong><span>sq ft · Rung 2</span></div>
+              <div><strong>600+</strong><span>sq ft · Rung 1</span></div>
+              <div><strong>80 &amp; 160</strong><span>sq yd · Rung 5</span></div>
+            </div>
+          </div>
+          <figure class="plot-band-art reveal">
+            <img src="/images/reference-homes.webp" alt="Artist's impression of homes on Upvan Park plots" loading="lazy" />
+            <figcaption>Artist's impression</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section process-section" id="process">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow">How to buy</p><h2>Four simple steps<br /><em>from enquiry to your own land.</em></h2></div>
+            <p>We'll guide you at every step, from finding the right Rung to choosing a plot that feels like yours.</p>
+          </div>
+          <div class="process-grid">
+            <article class="process-card reveal"><span>01</span><h3>Enquire</h3><p>Call, WhatsApp or fill the form. We share layouts and current prices for the project you like.</p></article>
+            <article class="process-card reveal"><span>02</span><h3>Free site visit</h3><p>We arrange transport to and from the site so your family can walk the land together.</p></article>
+            <article class="process-card reveal"><span>03</span><h3>Choose your plot</h3><p>Pick the size, facing and position that suits you, and review the papers at your pace.</p></article>
+            <article class="process-card reveal"><span>04</span><h3>Pay your way</h3><p>Pay in full or through interest-free instalments, then begin building your home.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" aria-label="Upvan Park gallery">
+        <div class="container section-heading reveal">
+          <div><p class="eyebrow">Life at Upvan Park</p><h2>A community<br /><em>of independent homes.</em></h2></div>
+          <div class="gallery-controls">
+            <button type="button" data-gallery-prev aria-label="Previous image">←</button>
+            <button type="button" data-gallery-next aria-label="Next image">→</button>
+          </div>
+        </div>
+        <div class="gallery-track" id="gallery-track">
+          <figure><img src="/images/reference-gallery-gardens.jpg" alt="Homes set among gardens" loading="lazy" /><figcaption>Homes set among gardens</figcaption></figure>
+          <figure><img src="/images/reference-gallery-lawn.jpg" alt="A home opening onto a private lawn" loading="lazy" /><figcaption>Room for a lawn of your own</figcaption></figure>
+          <figure><img src="/images/reference-gallery-road.jpg" alt="A wide, tree-lined internal road" loading="lazy" /><figcaption>Wide, tree-lined internal roads</figcaption></figure>
+          <figure><img src="/images/reference-gallery-evening.jpg" alt="A lane between homes at sunset" loading="lazy" /><figcaption>Evenings that slow down</figcaption></figure>
+          <figure><img src="/images/reference-gallery-gate.jpg" alt="The Upvan Park entrance gate" loading="lazy" /><figcaption>A grand, secure entrance</figcaption></figure>
+        </div>
+        <p class="gallery-note container">Images are artist's impressions for illustration.</p>
+      </section>
+
+      <section class="locations section" id="locations">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><p class="eyebrow">Growing across regions</p><h2>Three cities.<br /><em>One way of living.</em></h2></div>
+            <p>Explore a place to call your own across three remarkable destinations.</p>
+          </div>
+          <div class="location-grid">
+            <article class="location-card reveal"><span class="location-index">01–03</span><h3>Patna</h3><p>Where the grove begins.</p><ul><li><span>Rung 1</span><span>Dariyapur Usfa, 803203</span></li><li><span>Rung 2</span><span>Dariyapur Usfa, 803203</span></li><li><span>Rung 3</span><span>Chaksurat</span></li></ul><a href="https://www.google.com/maps/search/?api=1&query=Dariyapur+Patna+Bihar" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></article>
+            <article class="location-card reveal"><span class="location-index">04</span><h3>Hajipur</h3><p>Beyond the Ganga.</p><ul><li><span>Rung 4</span><span>Sarai</span></li></ul><a href="https://www.google.com/maps/search/?api=1&query=Sarai+Hajipur+Bihar" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></article>
+            <article class="location-card reveal"><span class="location-index">05</span><h3>Vrindavan</h3><p>Open plots in the land of Vrindavan.</p><ul><li><span>Rung 5</span><span>Beside NH-2, Mathura</span></li></ul><a href="https://www.google.com/maps/search/?api=1&query=Vrindavan+Mathura" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact">
+        <div class="container contact-layout" id="visit">
+          <div class="contact-copy reveal">
+            <p class="eyebrow">Contact &amp; site visits</p>
+            <h2>Book a<br /><em>site visit.</em></h2>
+            <p>Tell us which project interests you and when you are free. Our team will confirm your visit and arrange free transport from Patna.</p>
+            <div class="contact-details">
+              <a href="tel:+918076026564"><span>Call</span>+91 80760 26564 <b aria-hidden="true">↗</b></a>
+              <a href="https://wa.me/918076026564" target="_blank" rel="noopener"><span>WhatsApp</span>Chat with sales <b aria-hidden="true">↗</b></a>
+              <a href="mailto:arunodhayhomepvtltd@gmail.com"><span>Email</span>arunodhayhomepvtltd@gmail.com <b aria-hidden="true">↗</b></a>
+            </div>
+          </div>
+          <form class="enquiry-form visit-form reveal" id="visit-form">
+            <p class="eyebrow">We'll call to confirm</p>
+            <h2>Plan your<br /><em>visit.</em></h2>
+            <label for="visit-name">Your name</label>
+            <input id="visit-name" name="name" autocomplete="name" minlength="2" required placeholder="Full name" />
+            <label for="visit-phone">Mobile number</label>
+            <input id="visit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="(\+91[\s-]?)?[6-9][0-9\s-]{9,13}" required placeholder="10-digit mobile number" />
+            <label for="visit-project">Interested project</label>
+            <select id="visit-project" name="project" required>
+              <option value="Any project" selected>Not sure yet</option>
+              <option value="Rung 1, Dariyapur, Patna">Rung 1, Dariyapur, Patna</option>
+              <option value="Rung 2, Dariyapur, Patna">Rung 2, Dariyapur, Patna</option>
+              <option value="Rung 3, Chaksurat, Patna">Rung 3, Chaksurat, Patna</option>
+              <option value="Rung 4, Sarai, Hajipur">Rung 4, Sarai, Hajipur</option>
+              <option value="Rung 5, Vrindavan, Mathura">Rung 5, Vrindavan, Mathura</option>
+            </select>
+            <label for="visit-date">Preferred date</label>
+            <input id="visit-date" name="date" type="date" />
+            <label for="visit-message">Message <span>(optional)</span></label>
+            <textarea id="visit-message" name="message" rows="2" maxlength="500" placeholder="Anything you'd like us to know"></textarea>
+            <button class="button button-light form-submit" type="submit">Book my free visit <span aria-hidden="true">↗</span></button>
+            <p class="form-note" data-form-status role="status" aria-live="polite">We'll call to confirm your visit.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="brand" href="#home" aria-label="Upvan Park home">
+          <img class="brand-mark" src="/images/upvan-mark.svg" alt="" />
+          <img class="brand-wordmark" src="/images/upvan-wordmark.svg" alt="" />
+        </a>
+        <p>A project by Arunoday Homes</p>
+        <nav aria-label="Footer navigation">
+          <a href="#projects">Projects</a><a href="#philosophy">Our story</a><a href="#locations">Locations</a><a href="#visit">Contact</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom"><span>© <span id="current-year"></span> Arunodaya Homes. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+    </footer>
+
+    <nav class="quick-actions" aria-label="Quick actions">
+      <a href="tel:+918076026564"><span aria-hidden="true">⌕</span>Call</a>
+      <a href="https://wa.me/918076026564" target="_blank" rel="noopener"><span aria-hidden="true">◉</span>WhatsApp</a>
+      <a href="#enquiry-form" class="quick-book">Book visit <span aria-hidden="true">↗</span></a>
+    </nav>
+    <script type="module" src="/main.js"></script>
   </body>
 </html>
