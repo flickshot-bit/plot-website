@@ -173,7 +173,7 @@ h1 em, h2 em { display: block; margin-top: 8px; color: var(--gold); font-family:
 .values-list p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
 
 .plot-band { position: relative; overflow: hidden; padding: 80px 0 0; background: var(--forest); color: var(--cream); }
-.plot-band::before { position: absolute; inset: 0; background: url("/images/upvan-mark.svg") 20px 20px / 60px 70px repeat; content: ""; opacity: .035; pointer-events: none; }
+.plot-band::before { position: absolute; inset: 0; background: url("./images/upvan-mark.svg") 20px 20px / 60px 70px repeat; content: ""; opacity: .035; pointer-events: none; }
 .plot-band-layout { position: relative; display: block; }
 .plot-band-copy { max-width: 720px; }
 .plot-band .eyebrow { color: var(--gold); }
@@ -236,7 +236,7 @@ h1 em, h2 em { display: block; margin-top: 8px; color: var(--gold); font-family:
 .contact-details a span { color: var(--gold); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .contact-details a b { color: var(--gold); font-size: 16px; font-weight: 400; }
 .website-link { display: inline-block; margin-top: 23px; color: rgba(255, 250, 242, .68); font-size: 11px; text-decoration-color: var(--gold); text-underline-offset: 4px; }
-.contact-art { display: flex; min-height: 370px; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 5vw, 65px); border: 1px solid rgba(217, 174, 125, .35); background: linear-gradient(145deg, rgba(20, 77, 59, .92), rgba(3, 39, 30, .9)), url("/images/reference-hero.jpg") center / cover; }
+.contact-art { display: flex; min-height: 370px; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(28px, 5vw, 65px); border: 1px solid rgba(217, 174, 125, .35); background: linear-gradient(145deg, rgba(20, 77, 59, .92), rgba(3, 39, 30, .9)), url("./images/reference-hero.jpg") center / cover; }
 .contact-art .eyebrow { color: var(--gold); }
 .contact-art blockquote { max-width: 430px; margin: 0 0 30px; color: var(--paper); font-family: var(--lora); font-size: clamp(28px, 3.5vw, 44px); font-style: italic; line-height: 1.35; }
 
