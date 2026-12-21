@@ -30,6 +30,7 @@ button { color: inherit; }
 
 .site-header { position: fixed; z-index: 50; inset: 0 0 auto; color: var(--cream); transition: background .3s ease, box-shadow .3s ease; }
 .site-header.is-solid { background: rgba(1, 43, 25, .96); box-shadow: 0 8px 30px rgba(0, 0, 0, .18); backdrop-filter: blur(10px); }
+.site-header.project-header, .site-header.project-header.is-solid { background: #012B19; transition: box-shadow .3s ease; }
 .navigation { min-height: 78px; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; color: var(--cream); text-decoration: none; }
 .brand-mark { display: block; width: 34px; height: 40px; object-fit: contain; }
