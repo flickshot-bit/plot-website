@@ -6,35 +6,38 @@ const enquiryForms = [...document.querySelectorAll('.enquiry-form')]
 const projectSelects = [...document.querySelectorAll('select[name="project"]')]
 const projectCards = [...document.querySelectorAll('.project-card')]
 
-year.textContent = new Date().getFullYear()
+if (year) year.textContent = new Date().getFullYear()
 
 function updateHeader() {
-  siteHeader.classList.toggle('is-solid', window.scrollY > 28)
+  siteHeader?.classList.toggle('is-solid', window.scrollY > 28)
 }
 
 updateHeader()
 window.addEventListener('scroll', updateHeader, { passive: true })
 
 function closeMenu() {
+  if (!menuButton || !menuPanel) return
   menuButton.setAttribute('aria-expanded', 'false')
   menuButton.setAttribute('aria-label', 'Open menu')
   menuPanel.classList.remove('is-open')
 }
 
-menuButton.addEventListener('click', () => {
-  const isOpen = menuButton.getAttribute('aria-expanded') === 'true'
-  menuButton.setAttribute('aria-expanded', String(!isOpen))
-  menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu')
-  menuPanel.classList.toggle('is-open', !isOpen)
-})
+if (menuButton && menuPanel) {
+  menuButton.addEventListener('click', () => {
+    const isOpen = menuButton.getAttribute('aria-expanded') === 'true'
+    menuButton.setAttribute('aria-expanded', String(!isOpen))
+    menuButton.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu')
+    menuPanel.classList.toggle('is-open', !isOpen)
+  })
 
-menuPanel.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', closeMenu)
-})
+  menuPanel.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu)
+  })
 
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMenu()
-})
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu()
+  })
+}
 
 document.querySelectorAll('[data-project]').forEach((link) => {
   link.addEventListener('click', () => {
@@ -61,19 +64,23 @@ document.querySelectorAll('[data-filter]').forEach((button) => {
 })
 
 const gallery = document.querySelector('#gallery-track')
-const galleryCard = gallery.querySelector('figure')
-function galleryStep() {
-  const galleryGap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0
-  return galleryCard.getBoundingClientRect().width + galleryGap
+if (gallery) {
+  const galleryCard = gallery.querySelector('figure')
+  const galleryPrevious = document.querySelector('[data-gallery-prev]')
+  const galleryNext = document.querySelector('[data-gallery-next]')
+  function galleryStep() {
+    const galleryGap = Number.parseFloat(getComputedStyle(gallery).columnGap) || 0
+    return galleryCard.getBoundingClientRect().width + galleryGap
+  }
+
+  galleryPrevious?.addEventListener('click', () => {
+    gallery.scrollBy({ left: -galleryStep(), behavior: 'smooth' })
+  })
+
+  galleryNext?.addEventListener('click', () => {
+    gallery.scrollBy({ left: galleryStep(), behavior: 'smooth' })
+  })
 }
-
-document.querySelector('[data-gallery-prev]').addEventListener('click', () => {
-  gallery.scrollBy({ left: -galleryStep(), behavior: 'smooth' })
-})
-
-document.querySelector('[data-gallery-next]').addEventListener('click', () => {
-  gallery.scrollBy({ left: galleryStep(), behavior: 'smooth' })
-})
 
 const revealElements = document.querySelectorAll('.reveal')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
