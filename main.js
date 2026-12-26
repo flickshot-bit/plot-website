@@ -2,7 +2,6 @@ const menuButton = document.querySelector('.menu-toggle')
 const menuPanel = document.querySelector('.nav-panel')
 const siteHeader = document.querySelector('.site-header')
 const year = document.querySelector('#current-year')
-const enquiryForms = [...document.querySelectorAll('.enquiry-form')]
 const projectSelects = [...document.querySelectorAll('select[name="project"]')]
 const projectCards = [...document.querySelectorAll('.project-card')]
 
@@ -97,33 +96,3 @@ if (reducedMotion || !('IntersectionObserver' in window)) {
   }, { threshold: 0.12 })
   revealElements.forEach((element) => revealObserver.observe(element))
 }
-
-enquiryForms.forEach((form) => {
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-    const formData = new FormData(form)
-    const phoneDigits = String(formData.get('phone')).replace(/\D/g, '')
-    const phone = phoneDigits.replace(/^(91|0)(?=[6-9]\d{9}$)/, '')
-
-    if (!/^[6-9]\d{9}$/.test(phone)) {
-      const phoneInput = form.querySelector('input[name="phone"]')
-      phoneInput.setCustomValidity('Enter a valid 10-digit Indian mobile number.')
-      phoneInput.reportValidity()
-      phoneInput.setCustomValidity('')
-      return
-    }
-
-    const subject = `Upvan Park enquiry, ${formData.get('project')}`
-    const body = [
-      `Name: ${formData.get('name')}`,
-      `Phone: ${phone}`,
-      `Interested project: ${formData.get('project')}`,
-      ...(formData.get('date') ? [`Preferred date: ${formData.get('date')}`] : []),
-      `Message: ${formData.get('message') || 'No additional message'}`,
-    ].join('\n')
-    const emailLink = `mailto:arunodhayhomepvtltd@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-
-    form.querySelector('[data-form-status]').textContent = 'Opening your email app with the enquiry details. Please send the email to complete your enquiry.'
-    window.location.href = emailLink
-  })
-})
