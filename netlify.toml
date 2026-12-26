@@ -1,3 +1,14 @@
 [build]
-  publish = "."
-  command = "echo Static website ready"
+  command = "node netlify/build.mjs"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["nodemailer"]
+
+[[redirects]]
+  from = "/send-enquiry.php"
+  to = "/.netlify/functions/enquiry"
+  status = 200
+  force = true

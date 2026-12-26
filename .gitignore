@@ -37,3 +37,6 @@ backups/
 
 # PHPMailer library code contains no account credentials
 !lib/PHPMailer/SMTP.php
+
+# Local Netlify folder
+.netlify
